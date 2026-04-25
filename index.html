@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>AI Hub</title>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="AI Hub"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="apple-touch-icon" href="icon-180.png"/>
+  <link rel="icon" type="image/png" href="icon-180.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:       #000000;
+      --bg2:      #080808;
+      --card:     #0f0f0f;
+      --card-h:   #161616;
+      --border:   rgba(255,255,255,0.07);
+      --border-h: rgba(255,255,255,0.15);
+      --text:     #ffffff;
+      --text2:    rgba(255,255,255,0.55);
+      --text3:    rgba(255,255,255,0.28);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html { background:var(--bg); min-height:100%; }
+    body {
+      min-height:100dvh;
+      font-family:'Inter', 'Noto Sans KR', sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      padding-bottom: calc(env(safe-area-inset-bottom) + 24px);
+    }
+
+    /* ── 헤더 ── */
+    .header {
+      padding: calc(env(safe-area-inset-top) + 24px) 20px 0;
+      animation: fadeDown .6s ease both;
+    }
+    @keyframes fadeDown {
+      from { opacity:0; transform:translateY(-12px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #fff 0%, #aaa 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-icon svg { width: 20px; height: 20px; }
+    .brand-name {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .brand-name em {
+      font-style: normal;
+      background: linear-gradient(90deg, #fff 0%, #888 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-date {
+      font-size: 12px;
+      color: var(--text3);
+      letter-spacing: 0.5px;
+    }
+
+    /* 대형 타이틀 */
+    .hero {
+      padding: 0 20px 32px;
+      animation: fadeUp .6s .1s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(16px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .hero-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      color: var(--text3);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      color: var(--text);
+    }
+    .hero-title span {
+      background: linear-gradient(90deg, #fff 0%, #555 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text2);
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    /* 가는 구분선 */
+    .thin-line {
+      height: 1px;
+      background: var(--border);
+      margin: 0 20px 28px;
+    }
+
+    /* ── AI 카드 리스트 ── */
+    .cards {
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ai-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text);
+      position: relative;
+      overflow: hidden;
+      transition: background .2s, border-color .2s, transform .15s;
+      animation: fadeUp .5s ease both;
+    }
+    .ai-card:active { transform: scale(0.97); background: var(--card-h); }
+
+    /* 카드별 딜레이 */
+    .ai-card:nth-child(1) { animation-delay: .10s; }
+    .ai-card:nth-child(2) { animation-delay: .15s; }
+    .ai-card:nth-child(3) { animation-delay: .20s; }
+    .ai-card:nth-child(4) { animation-delay: .25s; }
+    .ai-card:nth-child(5) { animation-delay: .30s; }
+    .ai-card:nth-child(6) { animation-delay: .35s; }
+    .ai-card:nth-child(7) { animation-delay: .40s; }
+
+    /* 왼쪽 컬러 강조선 */
+    .ai-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 16%; bottom: 16%;
+      width: 3px;
+      border-radius: 0 2px 2px 0;
+      background: var(--accent-color);
+      opacity: 0.8;
+    }
+
+    /* 로고 영역 */
+    .ai-logo {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--logo-bg);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .ai-logo svg { width: 28px; height: 28px; }
+    .ai-logo img { width: 28px; height: 28px; object-fit: contain; }
+
+    /* 텍스트 */
+    .ai-info { flex: 1; min-width: 0; }
+    .ai-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 3px;
+    }
+    .ai-desc {
+      font-size: 12px;
+      color: var(--text2);
+      font-family: 'Noto Sans KR', sans-serif;
+      line-height: 1.4;
+    }
+
+    /* 태그 */
+    .ai-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.06);
+      color: var(--text3);
+      flex-shrink: 0;
+    }
+
+    /* 화살표 */
+    .ai-arrow {
+      color: var(--text3);
+      flex-shrink: 0;
+    }
+    .ai-arrow svg { width: 16px; height: 16px; }
+
+    /* 섹션 라벨 */
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      color: var(--text3);
+      text-transform: uppercase;
+      padding: 0 20px;
+      margin-bottom: 12px;
+    }
+
+    /* 하단 푸터 */
+    footer {
+      text-align: center;
+      padding: 32px 20px 8px;
+      font-size: 10px;
+      color: var(--text3);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 헤더 -->
+<div class="header">
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="4" fill="#000"/>
+          <circle cx="4"  cy="4"  r="2" fill="#000"/>
+          <circle cx="16" cy="4"  r="2" fill="#000"/>
+          <circle cx="4"  cy="16" r="2" fill="#000"/>
+          <circle cx="16" cy="16" r="2" fill="#000"/>
+          <line x1="4"  y1="4"  x2="10" y2="10" stroke="#000" stroke-width="1.5"/>
+          <line x1="16" y1="4"  x2="10" y2="10" stroke="#000" stroke-width="1.5"/>
+          <line x1="4"  y1="16" x2="10" y2="10" stroke="#000" stroke-width="1.5"/>
+          <line x1="16" y1="16" x2="10" y2="10" stroke="#000" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <span class="brand-name"><em>AI</em> Hub</span>
+    </div>
+    <div class="header-date" id="todayDate"></div>
+  </div>
+</div>
+
+<!-- 히어로 -->
+<div class="hero">
+  <div class="hero-label">Your AI Universe</div>
+  <div class="hero-title">모든 AI를<br/><span>한 곳에서.</span></div>
+  <div class="hero-sub">7개의 AI 서비스를 바로 시작하세요</div>
+</div>
+
+<div class="thin-line"></div>
+
+<!-- ── AI 어시스턴트 ── -->
+<div class="section-label">AI 어시스턴트</div>
+<div class="cards">
+
+  <!-- Claude -->
+  <a class="ai-card" href="https://claude.ai"
+     style="--accent-color:#d4a853;--logo-bg:#1a1508;">
+    <div class="ai-logo">
+      <!-- Claude 로고 (안트로픽 스타일) -->
+      <svg viewBox="0 0 28 28" fill="none">
+        <path d="M14 4C8.48 4 4 8.48 4 14s4.48 10 10 10 10-4.48 10-10S19.52 4 14 4Z" fill="#d4a853" opacity=".15"/>
+        <path d="M10 18l4-12 4 12" stroke="#d4a853" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M11.5 14.5h5" stroke="#d4a853" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="ai-info">
+      <div class="ai-name">Claude</div>
+      <div class="ai-desc">Anthropic · 깊은 사고, 긴 문서 분석</div>
+    </div>
+    <div class="ai-tag">CLAUDE</div>
+    <div class="ai-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div>
+  </a>
+
+  <!-- ChatGPT -->
+  <a class="ai-card" href="https://chatgpt.com"
+     style="--accent-color:#10a37f;--logo-bg:#081a15;">
+    <div class="ai-logo">
+      <svg viewBox="0 0 28 28" fill="none">
+        <path d="M14 5a9 9 0 1 1 0 18A9 9 0 0 1 14 5Z" fill="#10a37f" opacity=".15"/>
+        <path d="M9 14a5 5 0 0 1 5-5 5 5 0 0 1 4.33 2.5" stroke="#10a37f" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M19 14a5 5 0 0 1-5 5 5 5 0 0 1-4.33-2.5" stroke="#10a37f" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="14" cy="14" r="2" fill="#10a37f"/>
+      </svg>
+    </div>
+    <div class="ai-info">
+      <div class="ai-name">ChatGPT</div>
+      <div class="ai-desc">OpenAI · GPT-4o, 이미지 생성</div>
+    </div>
+    <div class="ai-tag">GPT-4o</div>
+    <div class="ai-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div>
+  </a>
+
+  <!-- Gemini -->
+  <a class="ai-card" href="https://gemini.google.com"
+     style="--accent-color:#4285f4;--logo-bg:#080f1f;">
+    <div class="ai-logo">
+      <svg viewBox="0 0 28 28" fill="none">
+        <path d="M14 5v18M5 14h18" stroke="url(#gg)" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M14 5C14 5 19 9 19 14S14 23 14 23" stroke="#ea4335" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".7"/>
+        <path d="M14 5C14 5 9 9 9 14S14 23 14 23"  stroke="#34a853" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".7"/>
+        <defs>
+          <linearGradient id="gg" x1="5" y1="14" x2="23" y2="14">
+            <stop stop-color="#4285f4"/>
+            <stop offset="1" stop-color="#fbbc04"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="ai-info">
+      <div class="ai-name">Gemini</div>
+      <div class="ai-desc">Google · 검색 연동, 멀티모달</div>
+    </div>
+    <div class="ai-tag">GOOGLE</div>
+    <div class="ai-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div>
+  </a>
+
+  <!-- Copilot -->
+  <a class="ai-card" href="https://copilot.microsoft.com"
+     style="--accent-color:#0078d4;--logo-bg:#000d1a;">
+    <div class="ai-logo">
+      <svg viewBox="0 0 28 28" fill="none">
+        <rect x="5"  y="5"  width="8" height="8" rx="2" fill="#f25022"/>
+        <rect x="15" y="5"  width="8" height="8" rx="2" fill="#7fba00"/>
+        <rect x="5"  y="15" width="8" height="8" rx="2" fill="#00a4ef"/>
+        <rect x="15" y="15" width="8" height="8" rx="2" fill="#ffb900"/>
+      </svg>
+    </div>
+    <div class="ai-info">
+      <div class="ai-name">Copilot</div>
+      <div class="ai-desc">Microsoft · GPT-4 기반, 웹 검색</div>
+    </div>
+    <div class="ai-tag">MSFT</div>
+    <div class="ai-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div>
+  </a>
+
+  <!-- Perplexity -->
+  <a class="ai-card" href="https://perplexity.ai"
+     style="--accent-color:#20b8cd;--logo-bg:#05181c;">
+    <div class="ai-logo">
+      <svg viewBox="0 0 28 28" fill="none">
+        <path d="M14 4L4 10v8l10 6 10-6v-8L14 4Z" fill="#20b8cd" opacity=".12"/>
+        <path d="M14 4L4 10v8l10 6 10-6v-8L14 4Z" stroke="#20b8cd" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M14 4v20M4 10l10 4 10-4" stroke="#20b8cd" stroke-width="1.5" stroke-linejoin="round" opacity=".5"/>
+      </svg>
+    </div>
+    <div class="ai-info">
+      <div class="ai-name">Perplexity</div>
+      <div class="ai-desc">실시간 웹 검색 AI · 출처 제공</div>
+    </div>
+    <div class="ai-tag">SEARCH</div>
+    <div class="ai-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div>
+  </a>
+
+  <!-- Grok -->
+  <a class="ai-card" href="https://grok.com"
+     style="--accent-color:#e7e7e7;--logo-bg:#111;">
+    <div class="ai-logo">
+      <svg viewBox="0 0 28 28" fill="none">
+        <path d="M6 6l16 16M22 6L6 22" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="14" cy="14" r="3" fill="white"/>
+      </svg>
+    </div>
+    <div class="ai-info">
+      <div class="ai-name">Grok</div>
+      <div class="ai-desc">xAI · 실시간 X(트위터) 연동</div>
+    </div>
+    <div class="ai-tag">xAI</div>
+    <div class="ai-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div>
+  </a>
+
+</div>
+
+<!-- ── AI 크리에이티브 ── -->
+<div class="section-label" style="margin-top:28px;">AI 크리에이티브</div>
+<div class="cards">
+
+  <!-- Suno -->
+  <a class="ai-card" href="https://suno.com"
+     style="--accent-color:#ff6b35;--logo-bg:#1a0d08;">
+    <div class="ai-logo">
+      <svg viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="14" r="9" fill="#ff6b35" opacity=".12"/>
+        <circle cx="14" cy="14" r="9" stroke="#ff6b35" stroke-width="1.5"/>
+        <circle cx="14" cy="14" r="4" fill="#ff6b35" opacity=".5"/>
+        <circle cx="14" cy="14" r="2" fill="#ff6b35"/>
+        <path d="M10 8h8M10 20h8" stroke="#ff6b35" stroke-width="1.2" stroke-linecap="round" opacity=".4"/>
+      </svg>
+    </div>
+    <div class="ai-info">
+      <div class="ai-name">Suno</div>
+      <div class="ai-desc">AI 음악 생성 · 가사 입력으로 노래 제작</div>
+    </div>
+    <div class="ai-tag">MUSIC</div>
+    <div class="ai-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div>
+  </a>
+
+</div>
+
+<footer>AI Hub · 7 Services</footer>
+
+<script>
+  const d = new Date();
+  const opts = { month:'long', day:'numeric', weekday:'short' };
+  document.getElementById('todayDate').textContent =
+    d.toLocaleDateString('ko-KR', opts);
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+</script>
+</body>
+</html>
